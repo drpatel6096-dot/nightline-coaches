@@ -1,0 +1,53 @@
+#modal.booking{width:min(94%,660px);max-height:88dvh;background:#f4f7ff;color:#12244c;padding:clamp(14px,4vw,28px)}
+#modal.booking h2{font-size:clamp(19px,4vw,28px)}
+.booking .route{color:#435a7d;font-size:15px}
+.booking .sample{font-size:13px;background:#e5edfd;padding:10px 12px;border-radius:8px}
+.booking .trip{padding:14px;background:white;border:1px solid #d7e0f4;border-radius:14px;margin:10px 0}
+.booking .trip .row{flex-wrap:wrap}
+.booking .trip p{margin:5px 0 10px;color:#435a7d;font-size:14px}
+.booking .trip button{background:#224dc2;color:white}
+.booking label{color:#435a7d}
+.booking input,.booking select{background:white;border:1px solid #aebfdf;color:#12244c;border-radius:7px;padding:10px}
+.booking #countdown{color:#9c4300;font-weight:bold}
+.booking .error{color:#a02234}
+.booking .pass{background:white;border:1px solid #d7e0f4}
+.booking .pass p{overflow-wrap:anywhere}
+.booking .pass button{background:#e5edfd}
+.booking .pass small{letter-spacing:.8px}
+
+.booking .trip-date{margin:16px 0;color:#283f6b;text-align:center}
+.trip-date b{display:block;margin-top:4px;color:#12244c}
+.booking .filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.booking .filters label{margin:0;padding:0}
+.booking .result-summary{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-weight:600}
+.booking .trip-card{padding:15px 18px;animation:trip-enter 360ms ease both;animation-delay:calc(var(--enter) * 45ms)}
+.booking .trip-card strong{font:700 21px system-ui;letter-spacing:-.02em}
+.booking .trip-card [data-save],.booking #savedOnly{background:#e8efff;color:#224385;padding:8px 12px}
+.booking button[aria-pressed=true]{background:#cee1ff;color:#082755}
+.trip-times{display:grid;grid-template-columns:1fr 65px 1fr;align-items:center;gap:12px;margin:12px 0 16px}
+.trip-times div:last-child{text-align:right}.trip-times b{font-size:23px}
+.trip-times small{display:block;margin-top:4px;color:#435a7d;font-size:11px;letter-spacing:0}
+.trip-times span{text-align:center;color:#4a638e;font-size:12px;border-bottom:1px dashed #94a8c9;padding-bottom:7px}
+.trip-action{border-top:1px solid #e1e8f7;padding-top:10px}
+.trip-action b{font-size:18px}.trip-action small{letter-spacing:0;text-transform:none;color:#4a638e}
+#flatSeats{display:grid;grid-template-columns:1fr 1fr 18px 1fr 1fr;gap:8px;margin:15px 0}
+#flatSeats button:nth-child(4n+3){grid-column:4}
+#flatSeats button{border-radius:10px;background:#fff;border:1px solid #b6c8e8;color:#18345f;padding:9px;box-shadow:none}
+#flatSeats button[aria-pressed=true],.seat-selected{background:#04775b;color:white}
+#flatSeats button:disabled,.seat-taken{opacity:1;background:#dde3ea;color:#5a6476}
+.seat-legend{display:flex;justify-content:center;align-items:center;gap:10px;color:#28446f}
+.seat-legend span{padding:3px 7px;border-radius:6px}
+#mapContinue{margin-top:10px;width:100%;background:#214cc1;color:white}
+.booking[open]{animation:dialog-enter 250ms ease-out}
+.seatKey.selected{animation:seat-pop 220ms ease-out}
+#printTicket{display:none}
+@keyframes dialog-enter{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+@keyframes trip-enter{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+@keyframes seat-pop{50%{scale:1.16}}
+@media(max-width:540px){#controls .row:first-child{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}#controls .row:first-child button{padding:9px 3px;font-size:11px;white-space:nowrap}.trip-action button{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){.booking[open],.booking .trip-card,.seatKey.selected{animation:none}}
+@media print{body>main{display:none!important}body>link{display:none}#printTicket{display:block;background:white;color:black;padding:18mm}#printTicket h1{transform:none;color:black;font:700 28pt system-ui;text-shadow:none;background:none}#printTicket .pass{padding:0}}
+.coach-photo{display:block;width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:9px;margin-bottom:10px;background:#dbe5fa}
+.operator-name,.amenities{color:#49638c;font-size:13px}
+.operator-link{background:#102857;color:white;text-decoration:none;border-radius:60px;padding:12px 15px;font-weight:700;font-size:13px;white-space:nowrap}
+@media(max-width:540px){.operator-link{font-size:11px;padding:9px 8px}header button{font-size:11px;padding:9px 8px}header strong{font-size:15px}header strong i{display:none}}

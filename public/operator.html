@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Operator Portal | Nightline Coaches</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3fc;color:#102044;font:15px system-ui,sans-serif}
+header{background:#101f3e;color:white;padding:16px max(5%,calc((100% - 1100px)/2));display:flex;justify-content:space-between;align-items:center;gap:10px}
+header a{color:#c8ddff;text-decoration:none}main{width:min(1100px,92%);margin:36px auto}
+h1{font-size:clamp(30px,6vw,49px);margin:0;letter-spacing:-.04em}h2{font-size:22px;margin:0 0 12px}p{line-height:1.5;margin:7px 0 16px;color:#4b5c79}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}button{font:inherit;font-weight:650;border:0;border-radius:9px;padding:10px 15px;background:#e4ecfc;color:#162e60;cursor:pointer}button:disabled{opacity:.6}button.primary,nav [aria-current=true]{background:#2151c3;color:white}
+section{padding:clamp(16px,4vw,28px);background:white;border:1px solid #dbe4f4;border-radius:16px;margin:15px 0}
+.form-grid,.fleet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}label{display:grid;gap:5px;font-size:13px;font-weight:650}input,select,textarea{min-width:0;width:100%;font:inherit;padding:10px;border-radius:8px;border:1px solid #acbad6;color:#102044;background:white}
+fieldset{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;border:1px solid #cbd7ec;border-radius:8px}fieldset label{display:flex;align-items:center}fieldset input{width:auto}
+form button{margin-top:14px}.bus,.trip{padding:14px;border:1px solid #dbe4f4;border-radius:12px;margin-bottom:10px}.bus img{width:100%;height:160px;object-fit:cover;border-radius:8px}.bus h3,.trip h3{margin:8px 0}.trip button{margin:2px}.trip summary{cursor:pointer}
+#notice{color:#354d78;font-weight:650}#notice.error{color:#a12e3e}#manifest ul{padding-left:20px}small{color:#4b5c79}
+@media(max-width:600px){.form-grid,.fleet{grid-template-columns:1fr}main{margin-top:22px}}
+</style>
+<header><strong>NIGHTLINE COACHES</strong><a href="/">Passenger website ↗</a></header>
+<main><h1>Operator portal</h1><p>Register your travel company, upload coach photos, and manage departures.</p>
+<nav id="sections" aria-label="Operator tools" hidden></nav><p id="notice" role="status">Loading your operator account…</p><div id="workspace"></div></main>
+<script type="module" src="/operator.js"></script></html>

@@ -1,0 +1,24 @@
+.coach-links{display:flex;align-items:center;justify-content:center;gap:8px}
+.coach-links a,.coach-links #hint{position:static;transform:none;background:#132b58;color:white;border:1px solid #ffffff55;border-radius:40px;padding:10px 13px;font:650 13px system-ui;text-decoration:none;text-shadow:none;white-space:nowrap}
+.coach-links a{background:#fff;color:#10264b}
+#premium-coaches{display:block;width:100%;background:#edf2fa;color:#14284e;border-radius:0;padding:clamp(28px,6vw,90px) max(5%,calc((100% - 1320px)/2));box-shadow:none}
+.coach-gallery-head{display:flex;align-items:end;justify-content:space-between;gap:16px}
+.coach-gallery-head a{color:#234c9a;text-underline-offset:4px;white-space:nowrap}
+.coach-eyebrow{color:#385787;font-size:13px;font-weight:700;margin:0 0 5px}
+#coach-title{font:800 clamp(30px,6vw,58px)/1.06 system-ui;margin:0;letter-spacing:-.055em}
+.coach-gallery-intro{color:#334c72;max-width:650px;margin:14px 0 25px}
+.coach-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.coach-photo-card{margin:0;overflow:hidden;background:#fff;border:1px solid #d7e2f4;border-radius:14px}
+.coach-photo-card img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#c4d0e2}
+.coach-photo-card figcaption{padding:16px}
+.coach-photo-card h3{font:750 22px system-ui;margin:0}
+.coach-photo-card p{margin:6px 0 14px;color:#334c72}
+.coach-photo-card small{font:12px system-ui;letter-spacing:0;text-transform:none;color:#405473}
+.coach-photo-card a{color:#234c9a}
+@media(max-width:740px){
+ .coach-links{position:absolute;bottom:calc(100% + 13px);left:50%;transform:translateX(-50%)}
+ .coach-links a,.coach-links #hint{position:static;padding:8px;font-size:11px}
+ .coach-gallery-grid{grid-template-columns:1fr}
+ .coach-gallery-head{align-items:start;flex-direction:column}
+}
+@media print{#premium-coaches{display:none}}

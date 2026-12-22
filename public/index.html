@@ -1,0 +1,86 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Nightline | 3D Coach Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#11254b;font:15px Arial,sans-serif;background:#172642}main{height:100svh;min-height:580px;overflow:hidden;position:relative;background:linear-gradient(#fff3,transparent 60%,#08173280),url(track.jpg) center/cover}canvas{position:absolute;inset:0;touch-action:none;cursor:grab;z-index:1}header,nav,.row,section,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header,nav,aside,footer{position:absolute;z-index:2}header{top:4%;left:5%;width:90%}strong{font:italic 900 24px Arial;letter-spacing:-1.6px}i{color:#285fe8;margin-right:7px}button,input,select{font:inherit;cursor:pointer;color:inherit;border:0}button{padding:13px 20px;border-radius:60px;background:#ffffffdf;font-size:14px;font-weight:bold;box-shadow:0 4px 18px #0a17241a}button:hover{filter:brightness(.92)}button:disabled{opacity:.5;cursor:default}.dark,.cta{background:#102857;color:white}.cta{background:#2556dc;padding:19px 26px;border-radius:14px;white-space:nowrap}article{position:absolute;text-align:center;width:100%;top:12%}small,label{font:bold 11px Arial;letter-spacing:1.5px;text-transform:uppercase}h1{font:1000 min(26vh,20vw)/.95 Arial;letter-spacing:-.075em;margin:1vh 0 0;transform:scaleX(.82);background:linear-gradient(#163e8c,#06183c);background-clip:text;color:transparent;text-shadow:0 6px 0 #14285822}nav{top:48%;left:4%;width:92%;pointer-events:none}nav button{pointer-events:auto;font-size:24px;padding:0;width:52px;height:52px}footer{bottom:4%;width:min(94%,1020px);left:50%;transform:translateX(-50%);flex-direction:column}section{background:#fffffff2;border-radius:22px;padding:16px;width:100%;box-shadow:0 12px 45px #05163840}label{display:grid;gap:6px;color:#66728b;flex:1;padding:0 9px;min-width:0}input,select{font:bold 16px Arial;background:transparent;color:#0e2148;width:100%;min-width:0}#swap{background:#e4ebff;padding:10px 12px}#meta{color:white;width:97%;text-shadow:0 1px 6px #000;font-weight:bold}#hint{font-size:13px}aside{bottom:3%;left:50%;transform:translateX(-50%);width:min(95%,740px);background:#10244bf5;color:white;padding:14px 18px;border-radius:22px}aside .row+ .row{margin-top:12px}aside button{color:#14346c;padding:11px 15px}aside button.active{background:#91baff}#summary{max-width:58%;overflow-wrap:anywhere}dialog{border:none;color:white;background:#112954f7;padding:24px;width:min(96%,405px);border-radius:24px;box-shadow:0 16px 50px #0004}dialog::backdrop{background:#06163333}dialog.review{margin:auto 3% auto auto}h2{margin:0;font-size:23px}p{line-height:1.55}dialog label{color:#bad0ff;padding:0;margin:16px 0}dialog input{padding:12px;background:#ffffff14;color:white;border-radius:9px}dialog .cta{width:100%;margin-top:16px;background:#b6d2ff;color:#102858}.pass{padding:20px;background:#fffaf1;color:#152445;border-radius:15px;margin-top:18px}.pass b{font-size:27px}.bars{background:repeating-linear-gradient(90deg,#111 0 3px,transparent 3px 6px,#111 6px 7px,transparent 7px 9px,#111 9px 14px,transparent 14px 16px);height:38px;margin:18px 0}#tip{position:absolute;top:13%;left:50%;transform:translateX(-50%);background:#10254ac9;color:white;z-index:2;border-radius:20px;padding:9px 16px;white-space:nowrap;pointer-events:none}#loading{position:absolute;top:47%;text-align:center;width:100%}[hidden]{display:none!important}
+@media(max-width:740px){header{top:3%}strong{font-size:20px}article{top:17%}h1{font-size:28vw}nav{top:56%;width:94%;left:3%}nav button{width:40px;height:40px}footer{bottom:2.5%}section{display:grid;grid-template-columns:1fr 38px 1fr;gap:15px 3px;padding:14px}label{padding:0 3px;font-size:10px}input,select{font-size:14px}label:nth-of-type(3){grid-column:span 2}.cta{padding:16px 9px}#meta{font-size:12px}#hint{position:absolute;bottom:calc(100% + 17px);left:50%;transform:translateX(-50%);white-space:nowrap}aside{padding:12px}aside button{font-size:12px;padding:11px}aside .row{gap:5px}dialog.review{margin:auto}#tip{font-size:12px}}
+</style>
+<link rel=stylesheet href=tour.css>
+<main id=stage>
+<button id=freeTour hidden>↺ Guided tour</button>
+<div id=guide hidden>
+<div id=markers aria-label="Tour stops"></div><small id=chapter></small><h2 id=caption></h2>
+<input type=range id=scrub min=0 max=1000 value=0 aria-label="Tour progress">
+<span id=statusText role=status>Scroll or swipe up to walk through the coach</span>
+<div class=row><button id=free>Explore freely →</button><button id=homeTour>Exit</button>
+<select id=shot aria-label="Camera clip"><option>Full tour</option><option>Boarding</option><option>Cabin</option><option>Seat detail</option></select>
+<button id=play>▶ Preview</button><button id=record>● Record</button><a hidden id=saveClip>Save clip</a></div></div><header><strong><i>///</i>NIGHTLINE</strong><div class=row><button id=nightSwitch aria-pressed=false>☾ Night</button><button class=dark id=tickets>My bookings</button><a class=operator-link href="/operator.html">Operator portal</a></div></header>
+<article id=titleBlock><small id=series></small><h1 id=model></h1></article><div id=loading>Preparing 3D coach…</div>
+<nav id=arrows><button id=prev aria-label="Previous coach">←</button><button id=next aria-label="Next coach">→</button></nav>
+<footer id=search><div class=row id=meta><span id=spec></span><div class=coach-links><a href="#premium-coaches">Real coach photos ↓</a><button id=hint>Explore the 3D demo</button></div><span id=fare></span></div>
+<section><label>From<select id=originCity></select></label><button id=swap>⇄</button><label>To<select id=dest></select></label><label>Departure<input type=date id=day required></label><button id=enter class=cta>Search buses →</button></section></footer>
+<div id=tip hidden></div><aside id=controls hidden><div class=row><button id=out>← Exit</button><button id=aisle>Aisle</button><button id=roof>3D seats</button><button id=seatPlan>Seat map</button><button id=sit>Seat view</button></div><div class=row><span id=summary aria-live=polite></span><button id=review>Continue →</button></div></aside>
+<div id="tourUI" hidden>
+<button id="custom" class="dark">☼　Cabin studio</button>
+<div id=comfort hidden><button id=trayButton>Open table</button><button id=seatLamp>Reading light</button><button id=nextSeat>Next seat →</button></div><div id="walker"><button id=leftward aria-label="Step left">←</button><button id="forward" aria-label="Walk forward">↑</button><button id=rightward aria-label="Step right">→</button><button id="reverse" aria-label="Walk backward">↓</button></div>
+<div id="studio" hidden><div class=row><b>Cabin studio</b><button id="dismiss" aria-label="Close studio">✕</button></div>
+<small>Cabin atmosphere</small><div class=row id=moods><button>Daylight</button><button>Sunset</button><button>Midnight</button></div>
+<div class=row><button id=curtainBtn>Close curtains</button><button id=resetDesign>Reset</button></div>
+<small>Wall paint</small><div id="paints"></div>
+<small>Seat fabric</small><div id="fabrics"></div>
+<small>Reading lights</small>
+<div class=row><select id="which" aria-label="Choose reading light"></select><button id="lamp"></button></div>
+<div class=row><button id="allOn">All on</button><button id="allOff">All off</button></div>
+<small>Cabin brightness</small><input aria-label="Cabin brightness" type=range id=brightness min=10 max=160 value=100><small>Custom wall paint</small><input type=color id=tint aria-label="Custom paint" value="#c19a73"><button id="visit">View from seat →</button></div></div>
+<style>
+#tourUI>*{position:absolute;z-index:6}#custom,#studio{right:3%;top:14%}#studio{width:min(290px,92%);padding:17px;background:#0e214af5;color:white;border-radius:20px;max-height:72%;overflow:auto;box-shadow:0 10px 35px #0014}
+#studio small{display:block;margin:18px 0 10px;color:#b3caef}#studio button,#which{background:#ffffff17;color:white;padding:10px 14px;font-size:14px;white-space:nowrap}#studio option{color:#122441}#studio .row{margin-top:7px}#studio .row>*{flex:1}#studio #dismiss{flex:0}#studio #visit{width:100%;margin-top:12px;background:#c4d9ff;color:#112650}
+#studio .chip{display:inline-block;width:34px;height:34px;padding:0;border:2px solid #ffffff40;margin:3px 11px 3px 2px}#studio .chip[aria-pressed=true]{outline:2px solid white;outline-offset:2px}#lamp[aria-pressed=true]{background:#ffd48c;color:#432f17}
+#walker{right:4%;top:46%;display:grid;gap:8px}#walker button{font-size:22px;touch-action:none}#walker[hidden]{display:none}
+@media(max-width:740px){#custom{font-size:12px;padding:10px 13px;top:15%}#tip{top:9.7%;font-size:11px}#studio{top:auto;bottom:2%;width:94%;max-height:47%}#studio small{margin:8px 0 4px}#studio .chip{width:27px;height:27px}#walker button{padding:9px 15px}}
+</style>
+<dialog id=modal><div class=row><h2 id=heading></h2><button id=closeBtn>✕</button></div><div id=content></div></dialog></main>
+<section id="premium-coaches" aria-labelledby="coach-title">
+  <div class="coach-gallery-head">
+    <div><p class="coach-eyebrow">Indian intercity travel</p><h2 id="coach-title">Premium coaches</h2></div>
+    <a href="#stage">↑ Back to bus search</a>
+  </div>
+  <p class="coach-gallery-intro">See real buses used on Indian intercity routes. These are reference photos. When you book, check the operator’s listing for the bus assigned to that trip.</p>
+  <div class="coach-gallery-grid">
+    <figure class="coach-photo-card">
+      <img src="/volvo-9600.jpg" alt="KSRTC Airavat Club Class 2.0 Volvo 9600 coach" width="1120" height="629" loading="lazy">
+      <figcaption><h3>Volvo 9600</h3><p>KSRTC Airavat Club Class 2.0 semi-sleeper</p><small><a href="https://commons.wikimedia.org/wiki/File:Airavat_Club_class_2.0.png">Photo by KSRTC</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></small></figcaption>
+    </figure>
+    <figure class="coach-photo-card">
+      <img src="/scania-metrolink.jpg" alt="MSRTC Ashwamedh Scania Metrolink coach" width="1120" height="735" loading="lazy">
+      <figcaption><h3>Scania Metrolink</h3><p>MSRTC Ashwamedh multi-axle coach</p><small><a href="https://commons.wikimedia.org/wiki/File:Scania_Metrolink_HD_14.5_M_Ashwamedh.jpg">Photo by Karthik Nadar</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Resized</small></figcaption>
+    </figure>
+    <figure class="coach-photo-card">
+      <img src="/mercedes-garuda.jpg" alt="Mercedes-Benz Garuda Plus intercity coach" width="1120" height="629" loading="lazy">
+      <figcaption><h3>Mercedes-Benz</h3><p>Garuda Plus premium intercity coach</p><small><a href="https://commons.wikimedia.org/wiki/File:Garuda_Plus_-_Mercedes_Benz_-_A.jpg">Photo by ratnam</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · Resized</small></figcaption>
+    </figure>
+  </div>
+</section>
+<link rel=stylesheet href=premium.css>
+<link rel=stylesheet href=booking.css><script type=module src="app.js"></script></html>
+<style>.seatKey{position:absolute;z-index:2;padding:0;width:clamp(20px,2.7vh,36px);height:35px;border-radius:6px;background:#193d92;color:white;transform:translate(-50%,-50%);font-size:12px}.seatKey:disabled{background:#333;opacity:1}.seatKey.selected{background:#00815a}#tip{top:9%}aside{z-index:4}</style>
+<style>
+#nightSwitch{color:#10244b;white-space:nowrap}header .row{gap:7px}
+#skyline{pointer-events:none;z-index:0;width:100%;height:100%}
+article{z-index:1;pointer-events:none}#stage>canvas:last-of-type{z-index:1}
+.night header,.night #series{color:#ecf6ff}.night i{color:#7aaaff}
+.night h1{background-image:linear-gradient(#fbfdff,#7295dd);text-shadow:none}
+.night #nightSwitch{background:#fee1a2}
+#markers{display:flex;gap:6px;margin-bottom:8px}
+#markers button{padding:0;width:33px;height:33px;font-size:12px;background:#061630b0;backdrop-filter:blur(8px)}
+#markers [aria-current=true],#studio #moods [aria-pressed=true]{color:#10244b;background:#c4deff}
+#comfort{bottom:calc(4% + 124px);left:50%;transform:translateX(-50%);display:flex;gap:6px;white-space:nowrap}
+#comfort button{padding:12px;background:#fff;color:#142345}
+#studio #moods button,#studio #resetDesign,#studio #curtainBtn{padding:10px 6px;font-size:12px}
+#studio .row{gap:5px}#studio{scrollbar-width:thin}
+#walker{display:grid;grid-template-columns:repeat(3,43px);grid-template-rows:repeat(2,43px);gap:4px;top:45%}
+#walker button{background:#102548ca;color:white;border:1px solid #ffffff55;padding:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#walker button:active{background:#3768cd}
+#forward{grid-area:1/2}#leftward{grid-area:2/1}#rightward{grid-area:2/3}#reverse{grid-area:2/2}
+#guide{background:linear-gradient(transparent,#051027c9 40%,#051027f5)}
+@media(max-width:740px){header button{font-size:12px;padding:11px}header strong{font-size:17px}#comfort button{padding:10px;font-size:12px}#comfort{bottom:calc(3% + 115px)}#markers{gap:4px}#markers button{width:30px;height:30px}#stage #studio{max-height:58%}#guide h2{font-size:28px}#tip{top:9%}#guide{padding-top:30px}}
+@media(max-height:540px){#markers{position:fixed;left:5%;top:18%}#comfort{bottom:40%}#walker{top:28%}#guide{padding-top:10px}}
+</style>

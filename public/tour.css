@@ -1,0 +1,23 @@
+main{height:100dvh;min-height:0}
+#hint{font-size:14px;color:#fff;background:#10244bd9;padding:12px 20px}
+#guide{position:absolute;inset:auto 0 0;z-index:5;padding:65px 5% max(5vh,env(safe-area-inset-bottom));background:linear-gradient(transparent,#051027ef);color:white;pointer-events:none}
+#guide button,#guide input,#guide select,#guide a{pointer-events:auto}
+#guide h2{font:500 clamp(32px,5vw,70px)/1.05 Georgia;margin:8px 0 16px}
+#guide small{color:#b9d7ff}
+#guide input{accent-color:#a3ceff;cursor:pointer;margin:0;height:26px}
+#guide .row{justify-content:flex-start;flex-wrap:wrap;gap:8px}
+#guide button,#guide select,#guide a,#freeTour{font:600 14px Arial;background:#ffffff21;color:white;border:1px solid #ffffff45;padding:12px 16px;border-radius:40px;text-decoration:none;width:auto}
+#guide option{color:#14234a}
+#guide #free,#guide a{background:white;color:#11254b}
+#guide #record{background:#a63643}
+#guide #statusText{margin:6px 0;display:block;font-size:13px}
+#freeTour{position:absolute;top:14%;left:3%;z-index:4;background:#102857}
+.guided header,.inside header{color:white;text-shadow:0 1px 8px #001534}
+.guided header i,.inside header i{color:#83c3ff}
+.guided:before,.inside:before{content:'';position:absolute;inset:0 0 auto;height:20%;background:linear-gradient(#071836bb,transparent);z-index:2;pointer-events:none}
+.guided header,.inside header{z-index:3}
+#studio input{accent-color:#ffdc99}
+#walker{grid-template-columns:repeat(2,1fr);gap:4px}
+#walker button{padding:10px 15px}
+@media(max-width:740px){#guide{padding-bottom:max(18px,env(safe-area-inset-bottom))}#guide button,#guide select,#guide a,#freeTour{font-size:12px;padding:10px 12px}#guide h2{margin:6px 0}#freeTour{top:15%}#hint{font-size:12px}#guide .row{gap:5px}#walker{top:43%}}
+@media(max-height:510px){#guide{padding:20px 4% 8px}#guide h2{font-size:25px;margin:2px 0}#guide button,#guide select{padding:7px 11px}#tip{display:none}#freeTour,#custom{top:20%}#walker{top:35%}article{top:4%}h1{font-size:20vh}footer{bottom:2%}section{padding:7px}.cta{padding:12px}}
